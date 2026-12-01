@@ -2,7 +2,7 @@
 
 ## Project overview
 
-dyso-ai is an AI-augmented development harness: shared skills, agent instructions, and templates that someone copies into their own project. It only holds what has held up in measured experiments; see `README.md` for each piece's status.
+dyso-ai is an AI-augmented development harness: shared skills, agent instructions, and templates that someone copies into their own project.
 
 ## Security and safety
 
