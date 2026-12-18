@@ -249,12 +249,8 @@ When shaping a BRD, prefer:
 
 ## Final response behavior
 
-Report the confirmed Feature and BRD artifact links, or the blocked action and next step if publication remains uncertain. End with one concrete, context-appropriate next action for the user; suggest it without starting it. If the testability check after publishing found a gap, the next action is to revise `docs/testability-requirements.md` before test planning, with this prompt adapted to the feature:
+Report the confirmed Feature and BRD artifact links, or the blocked action and next step if publication remains uncertain. End with one concrete, context-appropriate next action for the user; suggest it without starting it.
 
-```txt
-Use testability-requirements-writer to revise docs/testability-requirements.md for <Feature issue link>. Cover what this BRD adds: <new external systems, public interfaces, or required failure or unusual conditions>. Return to verification-plan-writer for this BRD once the document is updated.
-```
-
-Otherwise, if the Feature issue already has a `Verification Plan` artifact and this revision changed the BRD, the next action is to revise that plan with `verification-plan-writer` so it matches the updated acceptance criteria. Otherwise, the next action is usually verification planning from this BRD with `verification-plan-writer`. Do not paste the full BRD unless requested.
+The next action is designing the feature with `tech-design-writer`, or, if the Feature issue already has a `Tech Design` artifact and this revision changed the BRD, revising that design. The design comes before testability and verification, because it decides which external systems the app uses. Name the stages that follow, in order: `testability-requirements-writer` when the testability check after publishing found a gap, then `verification-plan-writer` (or revising the existing Verification Plan when this revision changed the BRD), then `verification-suite-writer`, then `code-checks-writer`, then a check with `tech-design-writer` that the design and the tests agree, before coding. Do not paste the full BRD unless requested.
 
 Only include the full BRD when the user explicitly asks for inline review in the current request.

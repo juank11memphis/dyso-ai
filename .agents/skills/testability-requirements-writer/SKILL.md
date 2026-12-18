@@ -26,6 +26,7 @@ Before doing any work, read:
 - `docs/business-domain-model.md`, for external domains and boundaries.
 - Every Feature issue's BRD artifact in the project's GitHub repository. Confirm that the remote and connected GitHub tools can read issues and issue artifacts; if access is missing, explain what is blocked and stop. If there are many Feature issues, confirm with the user which ones are in scope before reading them all.
 - The existing `docs/testability-requirements.md`, if present.
+- `docs/architecture.md`, for the external systems the app uses and the protocol or API it reaches each one through.
 
 If the Business Domain Model is missing, stop and tell the user to create it with `business-domain-model-writer`. If no BRD exists yet, stop and tell the user to define one with `business-requirements-writer`.
 
@@ -35,6 +36,8 @@ From the BRDs, identify:
 - each public interface tests must reach: a UI, an API, a CLI, files, or messages a consuming system receives
 - each failure or unusual condition an acceptance criterion requires from an external system, such as a cancelled or failed sign-in, or a user with missing profile data
 - state that tests must be able to start from or reset, such as a first-time versus returning user
+
+Which external system, provider and API the app uses, and whether work finishes inside a request or later, are design decisions recorded in `docs/architecture.md`. Write fakes and timing rules for what it records; never choose them yourself. If a BRD needs an external system, or a decision about one, that `docs/architecture.md` does not record, stop and tell the user to design that feature first with `tech-design-writer`.
 
 ## Visibility boundary
 

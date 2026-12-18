@@ -88,12 +88,17 @@ For eval scenarios, also record the eval runner, the judge model, how samples an
 ## Evals
 
 - Evals run with their own recorded command, never as part of the default test command. They call the real model, need an API key, and cost money: ask the user before an eval run, unless the task prompt or instructions pre-approve eval runs.
-- Pre-approval covers at most 10 full eval runs per task; single-scenario runs do not count. At the cap, stop and report. Rerun only after a change, never to fish for a pass.
+- Evals are feedback, not a condition for finishing: a task is done when its tests pass, even if some evals still fail. Aim for the most workable result within the eval budget, and report the eval results.
+- Pre-approval covers at most two full eval runs per task, and no single-scenario or partial runs:
+  1. Run evals only after every test passes.
+  2. Make the first full run. If every eval passes, stop running evals.
+  3. If any eval fails, try to fix the failures, confirm the tests still pass, and make the second full run.
+  4. After the second run, stop running evals and make no more changes for them, whatever the result.
 - Each eval run must save, per sample: the steps sent, every app reply and read-endpoint response, the rubric, the judge's verdict and reasoning per criterion, the tested and judge model IDs, and the pass count against the threshold. The saved artifact must be enough to troubleshoot a failure without rerunning.
 - When an eval fails, troubleshoot from its saved artifact:
   - Name the likely layer: the app (prompt, model behavior, app logic, or stored state), the rubric or judge, the suite or configuration, or the provider. Separate observed evidence from the suspected cause.
   - Work on one failure at a time, and propose a scoped fix before making it.
-  - Never rerun to fish for a pass. Never loosen a rubric criterion, sample count, or threshold without the user's approval; they come from the reviewed plan.
+  - Never loosen a rubric criterion, sample count, or threshold without the user's approval; they come from the reviewed plan.
 
 ## `docs/verification-suite.md` shape
 
@@ -158,4 +163,4 @@ Report:
 - red-check results: each scenario ID with its failure reason, or what remains unverified
 - each superseded scenario deleted from another Feature's suite, with its file
 
-Do not commit unless the user asks. End with one concrete next action, usually running the implementation harness against this suite; suggest it without starting it.
+Do not commit unless the user asks. End with one concrete next action, usually setting up or updating the code checks with `code-checks-writer`, then checking with `tech-design-writer` that everything agrees before coding starts; suggest it without starting it.

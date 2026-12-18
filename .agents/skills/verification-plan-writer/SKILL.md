@@ -24,9 +24,13 @@ This skill owns only verification plans. It does not own BRDs, testability requi
 ## Scenario kinds
 
 - `test` — The result is fixed by the app or the fakes, such as exact text, a page shown, or stored state. Checked once, deterministically, with the app's fakes.
-- `eval` — The result depends on what a model says or decides, such as whether a reply reflects something, or whether content was kept out. Checked with the real model, by a judge against a rubric, over several samples.
+- `eval` — The result depends on what a model says or decides, such as whether a reply reflects something, or whether content was kept out. Checked with the real model, by a judge against a rubric.
 
-Choose the kind per scenario from its expected result. A scenario whose result has both parts, such as a model reply that must end with exact text, is an `eval` with the exact text as one rubric criterion. An eval scenario must rely on the testability requirements' real-model switch and programmatic interface; if they are missing, route the gap upstream.
+Choose the kind per scenario from its expected result. Default to `test`; evals call the real model and a judge on every run, so they are slow and cost money. Plan an `eval` only when no deterministic check through the fakes can decide the result, and state why in its `Why eval` line.
+
+- Keep evals few. When several acceptance criteria are observed through the same steps, cover them with one eval whose rubric holds a criterion for each, instead of one eval per criterion.
+- When a scenario's result has both parts, such as a model reply that must end with exact text, split it if the fakes can produce the deterministic part: that part is a `test`. Otherwise it is an `eval` with the exact text as one rubric criterion.
+- An eval scenario must rely on the testability requirements' real-model switch and programmatic interface; if they are missing, route the gap upstream.
 
 ## Required sources
 
@@ -78,7 +82,7 @@ Use the project's GitHub repository. Confirm that its remote and connected GitHu
 The human is the reviewer. Propose, then ask them to correct it.
 
 - This review is mandatory. Ask at least one explicit user-facing question before writing.
-- Open with a coverage map: each acceptance criterion, the scenarios you would plan for it, and each scenario's kind. Then ask one focused question about the highest-risk mapping, such as an acceptance criterion that needs a specific starting state, a condition from a fake, or a kind that could go either way.
+- Open with a coverage map: each acceptance criterion, the scenarios you would plan for it, and each scenario's kind, with a one-line reason for each eval. Then ask one focused question about the highest-risk mapping, such as an acceptance criterion that needs a specific starting state, a condition from a fake, or a kind that could go either way.
 - Ask one focused question at a time, with your recommended answer so the user can confirm or correct it.
 - Do not ask what the BRD or the testability requirements already answer.
 - Before writing, perform one final check-in in the spirit of: "I am clear on my end. Are you good, or is there anything else you want to cover before I proceed?"
@@ -120,15 +124,16 @@ Summary of each scenario's `Covers` line.
 ### TS-02 — <Short eval scenario name>
 - Kind: eval.
 - Covers: AC-02.
+- Why eval: <Why no deterministic check through the fakes can decide this result.>
 - Uses: <TR IDs, including the real-model switch and the programmatic interface>.
 - Starting state: <As for a test.>
-- Fixtures: <Inputs, such as the fan messages to send.>
+- Fixtures: <Inputs, such as the user messages to send.>
 - Steps:
   1. <One action, such as sending a message; steps may span several turns.>
 - Rubric:
   - <One yes/no criterion a judge can decide from the observed replies or reads, taken from the acceptance criterion.>
-- Samples: <N runs of the whole scenario.>
-- Pass: <At least k of N samples meet every rubric criterion.>
+- Samples: 1.
+- Pass: The sample meets every rubric criterion.
 ````
 
 ### Writing rules
@@ -139,7 +144,8 @@ Summary of each scenario's `Covers` line.
 - Each scenario's `Covers` line is the source of truth for coverage. The `Coverage` table is a summary; before publishing, confirm it matches every `Covers` line exactly.
 - Every acceptance criterion in the BRD must be covered by at least one scenario, including failure and unexpected-state criteria.
 - Define the exact fixtures each scenario needs, such as a fake user's name and whether it has a `picture` claim. Fixtures belong in the plan, not in `docs/testability-requirements.md`, which stays generic. Fixtures must only use conditions the testability requirements say a fake can produce.
-- Each eval scenario has a `Rubric`, `Samples`, and `Pass` instead of `Expected`. Each rubric criterion must be yes/no, decidable from what the scenario observes, and taken from the acceptance criterion; copy exact text in backticks. Ask the user to confirm samples and pass thresholds.
+- Each eval scenario has a `Why eval`, `Rubric`, `Samples`, and `Pass` instead of `Expected`. Each rubric criterion must be yes/no, decidable from what the scenario observes, and taken from the acceptance criterion; copy exact text in backticks.
+- Each eval runs one sample and passes when it meets every rubric criterion. Use more samples only when the user asks for them; then state `Samples: <N>` and `Pass: At least <k> of <N> samples meet every rubric criterion.`
 - Each `Expected` result must be observable through a public interface. Copy exact text and values from the acceptance criterion, in backticks.
 - Each scenario must start from a state the testability requirements can produce, and must name the TR IDs it relies on.
 - Scenarios must be independent: none may rely on another having run first.
