@@ -13,6 +13,7 @@ An AI-augmented development harness for Claude Code and Codex: shared skills, ag
 | Templates: the app's `AGENTS.md` and code layouts | `templates/` |
 | Agent config (GitHub MCP, write approvals) | `.mcp.json`, `.claude/settings.json`, `.codex/config.toml` |
 | Acceptance-suite guard | `scripts/check-acceptance-untouched.sh` |
+| Installer | `install.sh` |
 
 ## Workflow
 
@@ -45,9 +46,17 @@ The skills run in this order. Each one builds on the output of the one before it
 
 Work outside the BRD pipeline, such as a bug fix, a refactor or a quick change you ask the agent for directly, is ad-hoc. The agent follows `docs/architecture.md` when it exists, and the patterns of the existing code otherwise. Nothing from the pipeline runs unless you ask: no code checks, acceptance tests, unit tests, mutation testing or code review.
 
-## Setup
+## Install
 
-- Copy these files into your project. `.claude/skills` is a symlink to `.agents/skills`, so Claude Code and Codex share one set of skills.
-- Copy `templates/AGENTS.md` to your project root as `AGENTS.md`, with a `CLAUDE.md` that contains `@AGENTS.md`, and fill in the project overview.
-- Set `GITHUB_PERSONAL_ACCESS_TOKEN` for the GitHub MCP server.
-- `code-checks-writer` and `unit-test-writer` choose tools for your stack with you. The project needs one command that runs all checks.
+```sh
+git clone git@github.com:juank11memphis/dyso-ai.git
+./dyso-ai/install.sh path/to/your-repo
+```
+
+Then, in your repo:
+
+1. Fill in the project overview at the top of `AGENTS.md`.
+2. Set `GITHUB_PERSONAL_ACCESS_TOKEN` in your environment.
+3. Review the changes with git and commit them.
+
+**To update,** `git pull` in `dyso-ai` and run `install.sh` again. It never touches your code, `docs/` or `acceptance/`.
