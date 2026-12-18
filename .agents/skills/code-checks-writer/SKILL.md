@@ -40,7 +40,7 @@ Go through every group. For each item, use a tool the project has, choose one, o
 **Architecture**, from `docs/architecture.md`:
 - Each kind of code imports only what its row allows, including frameworks and external libraries.
 - A module uses another only when the architecture allows that call, and only through the entry the layout defines.
-  Modules are often connected without an import, such as by passing one module's use cases to another where the app is wired. Find where that happens in this layout and check it there too.
+  Modules are often connected without an import, such as by passing one module's functions or services to another where the app is wired. Find where that happens in this layout and check it there too.
 - No import cycles.
 - Every source file belongs to a kind of code in the layout. Code in an undefined place fails.
 - App code never imports code that only test mode needs, except where the layout allows it.
@@ -120,7 +120,7 @@ The implementer must not change the checks, their configuration, the baseline or
 ```markdown
 # Code checks
 
-These checks enforce `docs/architecture.md` and catch common mistakes. Code is done only when they pass.
+These checks enforce `docs/architecture.md` and catch common mistakes. Code for a BRD is done only when they pass. Ad-hoc work outside a BRD runs them only when the user asks.
 
 ## Running
 - All checks: `<command>`

@@ -175,7 +175,7 @@ Readers of the BRD, including implementation and test-planning agents, may not h
   - Optional feature: `Where <feature is included>, the <product> shall <response>.`
   - Combine patterns only when needed, for example `While <state>, when <trigger>, the <product> shall <response>.` Write requirements, rules, and objectives in plain language, not EARS.
   - Use one name for the subject in all acceptance criteria.
-- Put exact user-facing text and exact values in backticks, without added quotation marks or emphasis, for example `Sign in with Google`.
+- Put exact user-facing text and exact values in backticks, without added quotation marks or emphasis, for example `Place order`.
 
 Add workflows, constraints, assumptions, dependencies, risks, or other feature-specific sections only when meaningful. Small features need the core, not empty enterprise sections; complex features need proportionate detail and deeper discovery. State when no additional business rule applies rather than inventing one to fill a section.
 

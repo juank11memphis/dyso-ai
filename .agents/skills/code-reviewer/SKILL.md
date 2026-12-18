@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Review the code quality of a finished feature once, in a fresh session, and return a short report of requested changes that the coding agent then implements, with no second review. Looks only at how the code is designed, such as business rules in the wrong place, one rule written twice and poor modeling, never for bugs or at the quality of the tests. Use to set up docs/code-review.md before the first feature is coded; when a coding task is finished and its checks and acceptance tests pass, to run the review; and when implementing a review report.
+description: Review the code quality of a finished feature once, in a fresh session, and return a short report of requested changes that the coding agent then implements, with no second review. Looks only at how the code is designed, such as business rules in the wrong place, one rule written twice and poor modeling, never for bugs or at the quality of the tests. Use to set up docs/code-review.md before the first feature is coded; when a BRD's coding task is finished and its checks and acceptance tests pass, to run the review (never for ad-hoc work outside a BRD); and when implementing a review report.
 ---
 
 # Code Reviewer
@@ -56,18 +56,18 @@ Read, in this order:
 
 Understand the design before judging any line: which parts the change has, what each is responsible for, how they depend on each other, and where the rules live. The problems that matter most show up there.
 
-Then go through every entrypoint, adapter, store, query, prompt and schema the change touches, one by one, and ask of each: does it decide anything about what the product does? These are the places where misplaced rules hide.
+Then go through every entrypoint, external-system client, store, query, prompt and schema the change touches, one by one, and ask of each: does it decide anything about what the product does? These are the places where misplaced rules hide.
 
 Look for, most important first:
 
-- **Business rules in the wrong place:** a decision about what the product does, made in an entrypoint, an adapter, a query, a prompt or the database schema, when the code layout puts it elsewhere. This includes how a thing's state may change, and the order of steps that span several modules.
-- **Feature code in shared code:** a feature's paths, cookies, settings or helpers in a place meant for code that belongs to no feature.
+- **Business rules in the wrong place:** a decision about what the product does, made in an entrypoint, the code that talks to an external system, a query, a prompt or the database schema, when the code layout puts it elsewhere. This includes how a thing's state may change, and the order of steps that span several modules.
+- **Feature code in shared code:** a feature's paths, settings or helpers in a place meant for code that belongs to no feature.
 - **One rule in several places:** the same rule, limit or default written more than once, even in different words.
 - **Poor modeling:** one concept split in two, two concepts forced into one, a concept left implicit, or names that differ from the domain's language.
 - **Tight coupling:** a part that knows another's internals or a provider's details, or an external system wired in so directly that it cannot be replaced or faked.
 - **Code that is hard to change:** a likely change, such as a new rule or another provider, would touch many files.
 - **Needless complexity:** layers, abstractions or options that neither the BRD nor the architecture needs, or a unit that does several jobs.
-- **Repeated steps** that each new page, route or use case would have to copy.
+- **Repeated steps** that each new page, route, job or handler would have to copy.
 - **Repository patterns not followed:** those in `docs/architecture.md`, such as `Logging and errors` and `Resiliency`, and the structure the Tech Design sets. Judge the pattern, not whether each failure is handled correctly.
 - **Everything else** about code quality under `Needs a reviewer` and in `docs/code-review.md`.
 

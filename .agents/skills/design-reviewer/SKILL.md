@@ -40,10 +40,10 @@ Understand the design before judging any part of it: which units it has, what ea
 
 Look for, most important first:
 
-- **Business rules in the wrong place:** a decision about what the product does, placed in an entrypoint, an adapter, a query or the database schema, when the code layout puts it elsewhere. This includes how a thing's state may change, and the order of steps that span several modules.
-- **Cross-cutting pieces left to chance:** settings (when they are read and checked, and what happens when one is wrong), what every request does (errors, logging, request IDs), sign-in and access checks, and what goes in shared code. Each should be decided once, on purpose, and named in `docs/architecture.md`.
-- **Repeated steps** that each new page, route, job or use case would have to copy by hand, or a list that each new one must be added to.
-- **Feature code in shared code:** a feature's paths, cookies, settings or helpers in a place meant for code that belongs to no feature.
+- **Business rules in the wrong place:** a decision about what the product does, placed in an entrypoint, the code that talks to an external system, a query or the database schema, when the code layout puts it elsewhere. This includes how a thing's state may change, and the order of steps that span several modules.
+- **Cross-cutting pieces left to chance:** settings (when they are read and checked, and what happens when one is wrong), what every request does (errors, logging, request IDs), access checks, and what goes in shared code. Each should be decided once, on purpose, and named in `docs/architecture.md`.
+- **Repeated steps** that each new page, route, job or handler would have to copy by hand, or a list that each new one must be added to.
+- **Feature code in shared code:** a feature's paths, settings or helpers in a place meant for code that belongs to no feature.
 - **One rule in several places:** the same rule, limit or default decided in more than one unit.
 - **Poor modeling:** one concept split in two, two concepts forced into one, a concept left implicit, or names that differ from the domain's language.
 - **Tight coupling:** a unit that knows another's internals or a provider's details, or an external system wired in so directly that it cannot be replaced or faked.

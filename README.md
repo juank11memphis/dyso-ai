@@ -41,9 +41,13 @@ The skills run in this order. Each one builds on the output of the one before it
 13. Run `scripts/check-acceptance-untouched.sh <base-commit>` to confirm the agent didn't edit the acceptance suite. It is a deterministic check: it doesn't rely on the agent following instructions.
 14. `code-reviewer` → one review of the finished feature in a fresh session, then one round of changes by the coding agent, with no second review.
 
+## Ad-hoc changes
+
+Work outside the BRD pipeline, such as a bug fix, a refactor or a quick change you ask the agent for directly, is ad-hoc. The agent follows `docs/architecture.md` when it exists, and the patterns of the existing code otherwise. Nothing from the pipeline runs unless you ask: no code checks, acceptance tests, unit tests, mutation testing or code review.
+
 ## Setup
 
 - Copy these files into your project. `.claude/skills` is a symlink to `.agents/skills`, so Claude Code and Codex share one set of skills.
 - Copy `templates/AGENTS.md` to your project root as `AGENTS.md`, with a `CLAUDE.md` that contains `@AGENTS.md`, and fill in the project overview.
 - Set `GITHUB_PERSONAL_ACCESS_TOKEN` for the GitHub MCP server.
-- `code-checks-writer` and `unit-test-writer` choose tools for your stack with you. The project needs one command that runs all checks, such as `pnpm check`.
+- `code-checks-writer` and `unit-test-writer` choose tools for your stack with you. The project needs one command that runs all checks.

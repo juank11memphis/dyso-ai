@@ -1,6 +1,6 @@
 ---
 name: tech-design-writer
-description: Settle a project's architecture and technology with the user, in an interview, and apply them when coding. Keeps the repo-level docs/architecture.md (where the app is deployed, code layout, logging and error handling, resiliency, architecture decisions, modules and technology) and one Tech Design per BRD (its decisions, cross-module flows, the rules worth a unit test, and a checklist of every file to create, change, refactor or delete, naming each unit of code with its kind from the code layout), published as a Tech Design artifact on the BRD's GitHub Feature issue. Use after a BRD is written, to design the feature; to change a repo-level architecture or technology decision; to check that a design, its Verification Plan, suite and testability requirements agree before coding starts; and before any coding task that writes or changes application code, to follow docs/architecture.md and the BRD's Tech Design and to ask the user when a needed decision is missing.
+description: Settle a project's architecture and technology with the user, in an interview, and apply them when coding. Keeps the repo-level docs/architecture.md (where the app is deployed, code layout, logging and error handling, resiliency, architecture decisions, modules and technology) and one Tech Design per BRD (its decisions, cross-module flows, the rules worth a unit test, and a checklist of every file to create, change, refactor or delete, naming each unit of code with its kind from the code layout), published as a Tech Design artifact on the BRD's GitHub Feature issue. Use after a BRD is written, to design the feature; to change a repo-level architecture or technology decision; to check that a design, its Verification Plan, suite and testability requirements agree before coding starts; and before any coding task that writes or changes application code, to follow docs/architecture.md (and, for a BRD, its Tech Design) and to ask the user when a needed decision is missing.
 ---
 
 # Tech Design Writer
@@ -73,9 +73,9 @@ Read:
 - `docs/architecture.md`, if present. Its decisions are settled; do not re-ask them. If it has no `Deployment` section, settle that first (see "Settling the deployment"), then, if it has no `Code layout` section, the layout (see "Setting the code layout"). If it has no `Logging and errors` or `Resiliency` section, settle each during the interview (see their sections).
 - The existing Tech Design artifact on that Feature issue, if present.
 - `docs/product-vision.md`, if present, for where the product is heading.
-- The existing code: manifests and config (`package.json`, `tsconfig.json`, `compose.yaml` and similar), the module folders, the composition root and the entrypoints, to see what technology, modules and units of code already exist. Then read the files this feature will touch, enough to name each file to create, change, refactor or delete. Do not read code the feature does not touch.
+- The existing code: manifests and config (such as the package manifest, build and compiler settings, and container files), the module folders, the composition root and the entrypoints, to see what technology, modules and units of code already exist. Then read the files this feature will touch, enough to name each file to create, change, refactor or delete. Do not read code the feature does not touch.
 
-If the BRD is missing, stop and tell the user to define it with `business-requirements-writer`. If `docs/business-domain-model.md` is missing, stop and tell the user to create it with `business-domain-model-writer`: modules come from its subdomains.
+If the BRD is missing, stop and tell the user to define it with `business-requirements-writer`. If `docs/business-domain-model.md` is missing, stop and tell the user to create it with `business-domain-model-writer`: it holds the business language and areas the design builds on.
 
 Never edit the domain model or the BRD. When the sources or the interview show a business gap or contradiction in either, such as a concept two subdomains both claim or a rule the design needs but neither states, name it and stop: the user fixes it with `business-domain-model-writer` or `business-requirements-writer`, then the design continues from the fixed source.
 
@@ -85,11 +85,11 @@ The interview is mandatory: ask at least one explicit question before writing, e
 
 **1. Architecture first.** Settle the decisions that are expensive to change once code exists, within the limits in `Deployment` and without naming any other technology yet:
 
-- **Module boundaries:** which modules this feature creates or changes, which module owns each concept the BRD introduces, and which modules each one may call.
-- **Cross-module flows:** how modules reach each other when an action spans several of them, and which unit of code holds the order of the steps, such as "cancel the orders, then close the account". Unless `docs/architecture.md` already says where such steps live, ask, and record the answer there as a decision. Recommend one unit in the application code, not the page, route or job that starts the action: steps written there get copied by the next one that needs them. Name that unit for every flow in the design.
+- **Module boundaries:** which modules this feature creates or changes, cut the way the `Code layout` says (by default, one module per business area in `docs/business-domain-model.md`), which module owns each concept the BRD introduces, and which modules each one may call.
+- **Cross-module flows:** how modules reach each other when an action spans several of them, and which unit of code holds the order of the steps, such as "cancel the orders, then close the account". Unless `docs/architecture.md` already says where such steps live, ask, and record the answer there as a decision. Recommend one unit, of the kind the `Code layout` gives this job, not the page, route or job that starts the action: steps written there get copied by the next one that needs them. Name that unit for every flow in the design.
 - **Where work happens:** inside the request or in the background, what happens when it fails halfway, and what happens when it runs twice, such as a retried step, a resent webhook or a double click. Name each place that can repeat, and how it stays correct, or that a repeat is harmless.
 - **External systems:** which module talks to each one, and what the rest of the app sees of it.
-- **When an external system is slow or down:** for each one this feature uses, what the app does: fail the action, continue without it, or finish the work later. Ask one question per system, such as "Spotify is down. What happens?", unless `Resiliency` already answers it. What the user sees is a product decision: take it from the BRD, and treat it as a business gap if the BRD does not say.
+- **When an external system is slow or down:** for each one this feature uses, what the app does: fail the action, continue without it, or finish the work later. Ask one question per system, such as "The payment provider is down. What happens?", unless `Resiliency` already answers it. What the user sees is a product decision: take it from the BRD, and treat it as a business gap if the BRD does not say.
 - **Consistency:** which data must change together, which can be eventually consistent, and which records two actions can change at the same time. Name each such record, and how a change is kept from overwriting another, or that it cannot happen.
 
 **2. Then technology.** Only after the architecture is settled, choose the technology it needs that `docs/architecture.md` does not record yet, such as a background job runner because work moved out of the request, or how to reach a new external system. Each choice serves an architecture decision; never let a library shape the architecture.
@@ -216,22 +216,30 @@ Use this mode when the user wants to add or change an architecture or technology
 
 Use this mode before writing or changing application code, with or without a BRD.
 
+**Ad-hoc work** is any coding outside the BRD pipeline, such as a bug fix, a refactor or a small change the user asks for directly. For ad-hoc work:
+
+- Follow `docs/architecture.md` when it exists, as in step 1 below, and ask the user when the task needs a decision it does not cover (step 4).
+- If `docs/architecture.md` is missing, follow the patterns of the existing code. Do not create it or start settling decisions unless the user asks.
+- Run nothing the pipeline runs unless the user asks: no code checks, acceptance tests, unit tests, mutation testing or code review. The user decides what to run.
+
+The rest of this section is for BRD work, except steps 1 and 4.
+
 1. Read `docs/architecture.md` and follow it, including its `Code layout` and the checks it lists before finishing. Its layout, decisions and technology bind every task. If one blocks the task, stop and ask the user; never break it silently.
 2. **If the task implements a BRD,** find the `Tech Design` artifact on its Feature issue. If it is missing, stop before writing code and tell the user to design the feature first with this skill. If the BRD artifact was updated after the timestamp in the design's `Sources`, tell the user the design may be stale and ask whether to revise it first.
 3. **The Tech Design's `Checklist` is the plan.** Do every item, with the names the design uses, following its decisions and flows. Do not skip an item because the acceptance tests pass without it. Change files outside the checklist only when an item or an acceptance criterion cannot be done without it, and report each as an addition. Decide what the design leaves open, such as function signatures, yourself.
 4. **If the task needs a decision `docs/architecture.md` does not cover,** or covers too vaguely to act on, stop before writing the code that depends on it and ask the user. Ask as in "How to ask". Examples: the task needs storage and none is recorded; it calls an external system the document doesn't list. After the user decides, update `docs/architecture.md` as part of the task, then continue. A small, widely used utility library in a category the stack already covers needs no question.
 
-If `docs/architecture.md` is missing in a repository with code, infer the technology from the code, show the user your read, ask about gaps, settle the deployment, the code layout, logging and errors, and resiliency (see their sections), and create the document before continuing. In an empty repository, settle the deployment, the code layout, logging and errors, and resiliency, ask about the decisions the task needs, then create it.
+For BRD work, if `docs/architecture.md` is missing in a repository with code, infer the technology from the code, show the user your read, ask about gaps, settle the deployment, the code layout, logging and errors, and resiliency (see their sections), and create the document before continuing. In an empty repository, settle the deployment, the code layout, logging and errors, and resiliency, ask about the decisions the task needs, then create it.
 
 When the code shows an item is wrong or the checklist is incomplete, such as a unit an acceptance criterion needs but the design lacks, or one that cannot work as drawn, make the smallest change that fits its decisions and continue. Never drop an item silently.
 
-Write the unit tests for the design's `Rules to unit test`, and no others, with the `unit-test-writer` skill.
+For BRD work, write the unit tests for the design's `Rules to unit test`, and no others, with the `unit-test-writer` skill.
 
-If `docs/code-checks.md` exists, follow its `For the implementer` section: the work is done only when its checks and the acceptance tests both pass, with the checks run again after the last change.
+For BRD work, if `docs/code-checks.md` exists, follow its `For the implementer` section: the work is done only when its checks and the acceptance tests both pass, with the checks run again after the last change.
 
 When the task implements a BRD, it then gets one review and one round of changes, as the `code-reviewer` skill describes.
 
-Before finishing, go through the checklist item by item against your changes. In the final message, report every item as done or deviated; for each deviation, what the item said, what you did instead, and why. Then list each addition: a file you changed that no item names, and why. Do not edit the Tech Design during a coding task; the user decides whether to update it.
+For BRD work, before finishing, go through the checklist item by item against your changes. In the final message, report every item as done or deviated; for each deviation, what the item said, what you did instead, and why. Then list each addition: a file you changed that no item names, and why. Do not edit the Tech Design during a coding task; the user decides whether to update it.
 
 ## Document shapes
 

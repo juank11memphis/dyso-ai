@@ -21,7 +21,9 @@ Read what the task needs, when it needs it. These are the sources of truth: foll
 | Who reviews a finished feature, and the limits of that review | `docs/code-review.md` |
 | A feature's requirements (BRD), Tech Design and Verification Plan | The artifacts on its GitHub Feature issue |
 
-Code is done only when the code checks and the acceptance tests both pass. A feature also gets one review, with the `code-reviewer` skill, and one round of changes.
+Code for a BRD is done only when the code checks and the acceptance tests both pass. A BRD feature also gets one review, with the `code-reviewer` skill, and one round of changes.
+
+Ad-hoc work outside a BRD, such as a bug fix or a small change asked for directly, follows `docs/architecture.md` but runs none of these unless the user asks.
 
 If a decision you need is in none of these, ask the user. Once it is settled, record it in the document that owns it, not only in the chat.
 

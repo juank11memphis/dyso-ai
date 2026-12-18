@@ -18,13 +18,13 @@ Limits the code must respect:
 
 ## Modules
 
-| Module | Subdomain | Owns | May call |
+| Module | Business area | Owns | May call |
 | --- | --- | --- | --- |
-| `<slug>` | <subdomain name from the Business Domain Model> | <one line: the concepts and actions it owns> | <module slugs, or none> |
+| `<slug>` | <area or subdomain from the Business Domain Model, or `—` when the layout does not cut modules by business area> | <one line: the concepts and actions it owns> | <module slugs, or none> |
 
 ## Code layout
 
-<One line: the pattern, such as Domain-Driven Design with Hexagonal Architecture.>
+<One line: the pattern, such as layered, feature folders, or Domain-Driven Design with Hexagonal Architecture.>
 
 ### Layout
 <A tree of where each kind of code lives.>
@@ -34,7 +34,7 @@ Limits the code must respect:
 | --- | --- | --- | --- |
 | <kind of code> | <what belongs> | <what never does> | <what it may import> |
 
-### <Other rules, such as Adapters or Composition root>
+### <Other rules, such as Data access or Wiring>
 - <rule>
 
 ### Before finishing
@@ -111,7 +111,7 @@ Rules:
 - `Deployment` holds where the app runs and the limits that follow from it, only those that change how code is written. Write each limit so code can be checked against it. If the deployment is not decided, say so, and list the limits that keep the likely options possible. Decisions that rely on a limit cite it instead of repeating it.
 - `Code layout` holds rules only, written so code can be checked against them: no explanations or examples beyond a short one. Its sub-sections follow the pattern the user chose; the shape above is one example. In a repository with code that does not follow it, it also says how that code is treated.
 - When the app has a test mode, the layout gives code that only test mode needs its own place, and says which code may import it.
-- `Kinds of code` has one row per kind of unit the code is built from, such as entity, use case, port, adapter or page, not one per layer or folder: Tech Designs name each unit with its kind.
+- `Kinds of code` has one row per kind of unit the code is built from, such as entity, service, handler, repository or page, not one per layer or folder: Tech Designs name each unit with its kind.
 - `Logging and errors` holds this repository's choices first, then the rules above. Drop a rule that cannot apply to this app, and add one only when the product needs it. Name fields and kinds of code exactly, so code can be checked against them.
 - `Resiliency` follows the same rule, and holds defaults only: what one feature does when a system is down goes in its Tech Design.
 - Name each decision for its topic, such as `Cross-module calls` or `Background work`, not with a number, so its name stays stable.

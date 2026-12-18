@@ -1,6 +1,6 @@
 ---
 name: unit-test-writer
-description: Write a few strong unit tests for the rules that deserve them, take what is correct from the requirements instead of the code, and use mutation testing to prove that each test catches real mistakes. Use when coding a feature whose Tech Design lists rules under "Rules to unit test", when fixing a bug, and whenever you are about to write, change or delete a unit test.
+description: Write a few strong unit tests for the rules that deserve them, take what is correct from the requirements instead of the code, and use mutation testing to prove that each test catches real mistakes. Use when coding a BRD whose Tech Design lists rules under "Rules to unit test", and when the user asks for unit tests, such as for a bug fix. Outside a BRD, write unit tests only when the user asks.
 ---
 
 # Unit Test Writer
@@ -26,18 +26,18 @@ A rule belongs on the list only when it:
 
 These never qualify: code that only loads, saves or passes data on; pages, routes and wiring; fixed texts and error wording; prompts; types; and guards against values that cannot arrive.
 
-If the code shows that another rule qualifies, do not test it silently: report it as a proposed addition. Without a Tech Design, such as in a small task, propose the list to the user first.
+If the code shows that another rule qualifies, do not test it silently: report it as a proposed addition. Without a Tech Design, such as when the user asks for tests outside a BRD, propose the list to the user first.
 
 ## Writing the tests
 
 - **Requirements say what is correct.** Take each expected result from the BRD, the business domain model or the user, before reading how the code does it. Never copy a result from running the code. If the sources do not say what should happen, ask the user.
 - **If the code disagrees with the requirement, the code is wrong.** Fix the code, never the expected result.
-- **Test through the public function or use case** that applies the rule. Never test private helpers, internal state, or which internal calls were made.
+- **Test through the public function** that applies the rule. Never test private helpers, internal state, or which internal calls were made.
 - **Name each test for the rule and the case,** in the domain's language: "a cart expires after exactly 30 minutes", not "returns true".
 - **For a limit,** test just before, exactly at and just after it, with the literal value from the requirement. Never import the constant from the code: the test would stay green when the constant is wrong.
 - **For combinations,** use one table of cases.
 - **For a rule that must hold over a whole range,** use a property-based test when the project has a tool for it.
-- **Fakes only for ports,** as simple in-memory versions. Never mock the project's own code, and never assert only that a fake was called.
+- **Fakes only at the boundaries to external systems,** such as storage or a provider's API, as simple in-memory versions. Never mock the project's own code, and never assert only that a fake was called.
 - **Keep tests repeatable:** pass in the clock, IDs and random values.
 
 ## Fixing a bug
