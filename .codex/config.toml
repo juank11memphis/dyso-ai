@@ -1,5 +1,12 @@
 model_instructions_file = "../AGENTS.md"
 
+[features]
+# Since 0.176 skills are listed without descriptions, so the model doesn't know when to read them.
+omit_skill_descriptions = false
+compress_skill_paths = false
+# Built-in ChatGPT apps, such as its GitHub plugin, can't read issue artifacts. Use the github MCP server below.
+apps = false
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 2

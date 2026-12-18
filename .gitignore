@@ -2,3 +2,4 @@ node_modules/
 .env
 local_notes.md
 .idea/
+.claude/settings.local.json
