@@ -85,8 +85,8 @@ if [ ! -e "$target/AGENTS.md" ]; then
   cp "$src/templates/AGENTS.md" "$target/AGENTS.md"
   say "  created: AGENTS.md (fill in the project overview)"
 else
-  if ! grep -q 'Ad-hoc work outside a BRD' "$target/AGENTS.md"; then
-    warn "AGENTS.md exists and was left alone. Compare it with $src/templates/AGENTS.md and merge what it lacks, such as the 'Where to find things' table."
+  if ! grep -q '^## Implementing a BRD' "$target/AGENTS.md"; then
+    warn "AGENTS.md exists and was left alone. Compare it with $src/templates/AGENTS.md and merge what it lacks, such as the 'Where to find things' table and the 'Implementing a BRD' steps."
   fi
 fi
 if [ ! -e "$target/CLAUDE.md" ]; then

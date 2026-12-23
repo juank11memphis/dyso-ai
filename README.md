@@ -38,9 +38,16 @@ The skills run in this order. Each one builds on the output of the one before it
 
 ### Coding
 
-12. The agent implements the BRD. It follows `docs/architecture.md` and the Tech Design (`tech-design-writer`), keeps the code clean (`clean-code`), and writes unit tests for the rules the design names (`unit-test-writer`). It is done when the code checks and the acceptance tests pass.
-13. Run `scripts/check-acceptance-untouched.sh <base-commit>` to confirm the agent didn't edit the acceptance suite. It is a deterministic check: it doesn't rely on the agent following instructions.
-14. `code-reviewer` → one review of the finished feature in a fresh session, then one round of changes by the coding agent, with no second review.
+Ask the agent to implement the BRD, with the link to its Feature issue. It does the rest without asking between steps, as "Implementing a BRD" in the app's `AGENTS.md` says:
+
+12. **Build:** it follows `docs/architecture.md` and the Tech Design (`tech-design-writer`), keeps the code clean (`clean-code`), and writes unit tests for the rules the design names (`unit-test-writer`).
+13. **Get to green:** it works until the code checks, the acceptance tests and the design's checklist pass.
+14. **Prove the tests are untouched:** it runs `scripts/check-acceptance-untouched.sh <base-commit>`.
+15. **Open the pull request,** with the result of each command and every deviation from the design.
+16. **Get the one review:** `code-reviewer`, in a fresh session, then one round of changes with no second review. Steps 13 and 14 run again.
+17. **Report to you.** It stops earlier only when it needs a decision, a test or a check looks wrong, or a step cannot run.
+
+You merge. Before you do, run `scripts/check-acceptance-untouched.sh <base-commit>` yourself: it is deterministic, so you don't have to rely on the agent's report.
 
 ## Ad-hoc changes
 

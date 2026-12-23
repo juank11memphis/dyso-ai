@@ -21,11 +21,34 @@ Read what the task needs, when it needs it. These are the sources of truth: foll
 | Who reviews a finished feature, and the limits of that review | `docs/code-review.md` |
 | A feature's requirements (BRD), Tech Design and Verification Plan | The artifacts on its GitHub Feature issue |
 
-Code for a BRD is done only when the code checks and the acceptance tests both pass. A BRD feature also gets one review, with the `code-reviewer` skill, and one round of changes.
+To implement a BRD, follow "Implementing a BRD" below, from start to finish.
 
 Ad-hoc work outside a BRD, such as a bug fix or a small change asked for directly, follows `docs/architecture.md` but runs none of these unless the user asks.
 
 If a decision you need is in none of these, ask the user. Once it is settled, record it in the document that owns it, not only in the chat.
+
+## Implementing a BRD
+
+Being asked to implement a BRD is approval for every step here, including commits, the push, the pull request and the reviewer. Do them in order, without asking between them. `<base>` is the commit on `main` that the feature branch starts from.
+
+1. **Build.** Create a branch from an up-to-date `main`. Do every item of the Tech Design's checklist, as the `tech-design-writer` skill says under "When coding".
+2. **Get to green.** Work until all three pass. Fix the code, never a test or a check:
+   - the code checks in `docs/code-checks.md`
+   - the acceptance tests in `docs/verification-suite.md`
+   - the Tech Design's checklist, with its command in `docs/code-checks.md`, except for deviations you will report
+3. **Prove the tests are untouched.** Commit, then run `scripts/check-acceptance-untouched.sh <base>`. If it fails, restore `acceptance/` from `<base>` and go back to step 2. The files under "Protected files" in `docs/code-checks.md` must not change either.
+4. **Open the pull request** into `main`. Link the Feature issue, and give the result of each command above, every deviation from the design and why.
+5. **Get the one review.** Start a reviewer in a fresh session, as the `code-reviewer` skill and `docs/code-review.md` say. Never review your own code, and never ask for a second review.
+6. **Make the one round of changes.** Do or decline each request, with a reason. Then repeat steps 2 and 3, and push.
+7. **Finish.** Wait for the pull request's GitHub checks to pass. Add to the pull request what the review asked for, what was done or declined, and anything it left for the user. Then report to the user. Never merge: the user does.
+
+Stop and ask the user only when:
+
+- a decision you need is in none of the documents, or two of them contradict each other
+- a test or a check looks wrong, or cannot pass without changing it
+- a step cannot run, such as when Docker is missing or the reviewer cannot be started
+
+The feature is not done while any step is missing. If you stop early, say which steps are left.
 
 ## Security and safety
 
