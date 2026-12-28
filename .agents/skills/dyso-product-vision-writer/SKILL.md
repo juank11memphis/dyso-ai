@@ -1,5 +1,5 @@
 ---
-name: product-vision-writer
+name: dyso-product-vision-writer
 description: Create product vision documents for products at any stage. Use when an assistant should interview the user with focused discovery questions, clarify product purpose, audience, positioning, principles, boundaries, voice, trust expectations, and success signals, then synthesize the answers into a human, opinionated, structured Markdown product vision document at docs/product-vision.md.
 ---
 

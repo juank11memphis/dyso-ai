@@ -1,5 +1,5 @@
 ---
-name: business-requirements-writer
+name: dyso-business-requirements-writer
 description: Define business-level BRDs from docs/product-vision.md and docs/business-domain-model.md as GitHub Feature issue artifacts before independent test planning.
 ---
 
@@ -26,7 +26,7 @@ Use the Business Domain Model as the source of truth for business language, doma
 
 Do not duplicate or rewrite the product vision inside the BRD. Apply it to the specific feature being defined.
 
-If either source document is missing, stop and tell the user which one to create first: `product-vision-writer` for Product Vision or `business-domain-model-writer` for the Business Domain Model. Do not draft the BRD until both exist.
+If either source document is missing, stop and tell the user which one to create first: `dyso-product-vision-writer` for Product Vision or `dyso-business-domain-model-writer` for the Business Domain Model. Do not draft the BRD until both exist.
 
 ## Output location
 
@@ -79,7 +79,7 @@ If the feature appears to stretch or change the Product Vision's direction, targ
 3. Provide this prompt, adapted to the user's feature:
 
 ```txt
-Use product-vision-writer to revise docs/product-vision.md for this feature request: <feature summary>. Clarify whether the feature fits or changes the product direction, target users, boundaries, principles, trust expectations, and success signals. Include this context: <known user/scenario/problem/outcome/scope notes>. Return to the BRD after Product Vision is updated.
+Use dyso-product-vision-writer to revise docs/product-vision.md for this feature request: <feature summary>. Clarify whether the feature fits or changes the product direction, target users, boundaries, principles, trust expectations, and success signals. Include this context: <known user/scenario/problem/outcome/scope notes>. Return to the BRD after Product Vision is updated.
 ```
 
 If the feature introduces missing or changed domain concepts, rules, workflows, lifecycles, events, boundaries, or core/supporting subdomains:
@@ -89,7 +89,7 @@ If the feature introduces missing or changed domain concepts, rules, workflows, 
 3. Provide this prompt, adapted to the user's feature:
 
 ```txt
-Use business-domain-model-writer to revise docs/business-domain-model.md for this feature request: <feature summary>. Check whether it introduces or changes domain concepts, rules, workflows, lifecycles, events, boundaries, or core/supporting subdomains. Include this context: <known user/scenario/problem/outcome/scope notes>. Return to the BRD after the Business Domain Model is updated.
+Use dyso-business-domain-model-writer to revise docs/business-domain-model.md for this feature request: <feature summary>. Check whether it introduces or changes domain concepts, rules, workflows, lifecycles, events, boundaries, or core/supporting subdomains. Include this context: <known user/scenario/problem/outcome/scope notes>. Return to the BRD after the Business Domain Model is updated.
 ```
 
 ### 2. Clarify feature intent before drafting
@@ -208,7 +208,7 @@ Do not include:
 - UI wireframes or detailed interaction specs
 - testability details, such as start commands, test modes, or fakes for external systems
 
-Testability details belong only in the repo-level `docs/testability-requirements.md`, owned by `testability-requirements-writer`. Never put them in the BRD or create a per-feature testability document. After publishing, check whether the feature depends on an external system or public interface that `docs/testability-requirements.md` does not cover, or whether it needs a failure or unusual condition from an external system that the document does not cover. Check also whether the document is missing.
+Testability details belong only in the repo-level `docs/testability-requirements.md`, owned by `dyso-testability-requirements-writer`. Never put them in the BRD or create a per-feature testability document. After publishing, check whether the feature depends on an external system or public interface that `docs/testability-requirements.md` does not cover, or whether it needs a failure or unusual condition from an external system that the document does not cover. Check also whether the document is missing.
 
 If technical or UX decisions come up, either capture the resolved product-level implication as a constraint or ask follow-up questions before drafting. Do not add unresolved technical or UX decisions as open questions in the BRD.
 
@@ -251,6 +251,6 @@ When shaping a BRD, prefer:
 
 Report the confirmed Feature and BRD artifact links, or the blocked action and next step if publication remains uncertain. End with one concrete, context-appropriate next action for the user; suggest it without starting it.
 
-The next action is designing the feature with `tech-design-writer`, or, if the Feature issue already has a `Tech Design` artifact and this revision changed the BRD, revising that design. The design comes before testability and verification, because it decides which external systems the app uses. Name the stages that follow, in order: `testability-requirements-writer` when the testability check after publishing found a gap, then `verification-plan-writer` (or revising the existing Verification Plan when this revision changed the BRD), then `verification-suite-writer`, then `code-checks-writer`, then a check with `tech-design-writer` that the design and the tests agree, before coding. Do not paste the full BRD unless requested.
+The next action is designing the feature with `dyso-tech-design-writer`, or, if the Feature issue already has a `Tech Design` artifact and this revision changed the BRD, revising that design. The design comes before testability and verification, because it decides which external systems the app uses. Name the stages that follow, in order: `dyso-testability-requirements-writer` when the testability check after publishing found a gap, then `dyso-verification-plan-writer` (or revising the existing Verification Plan when this revision changed the BRD), then `dyso-verification-suite-writer`, then `dyso-code-checks-writer`, then a check with `dyso-tech-design-writer` that the design and the tests agree, before coding. Do not paste the full BRD unless requested.
 
 Only include the full BRD when the user explicitly asks for inline review in the current request.

@@ -1,5 +1,5 @@
 ---
-name: code-reviewer
+name: dyso-code-reviewer
 description: Review the code quality of a finished feature once, in a fresh session, and return a short report of requested changes that the coding agent then implements, with no second review. Looks only at how the code is designed, such as business rules in the wrong place, one rule written twice and poor modeling, never for bugs or at the quality of the tests. Use to set up docs/code-review.md before the first feature is coded; when a BRD's coding task is finished and its checks and acceptance tests pass, to run the review (never for ad-hoc work outside a BRD); and when implementing a review report.
 ---
 
@@ -11,11 +11,11 @@ Catch, once per feature, the code quality problems that no check or test can see
 
 **This is not a bug hunt.** Take it as given that the app does what it should: the unit tests and the acceptance tests own that. Never look for bugs, missing behavior, race conditions, security holes or unmet acceptance criteria, and never report one, not even under `For the user`. A bug that the tests miss is fixed by better tests.
 
-**It is not a test review either.** Never review test files, their helpers or what they cover, and never request a test: `unit-test-writer` and `verification-suite-writer` own those. Read a test only to understand the code.
+**It is not a test review either.** Never review test files, their helpers or what they cover, and never request a test: `dyso-unit-test-writer` and `dyso-verification-suite-writer` own those. Read a test only to understand the code.
 
 There is **one review and one round of changes**. Never review the changes, and never start a second review: reviewers always find something more, and the loop never ends. The code checks and the acceptance tests, run again after the changes, are what protects the result.
 
-This skill does not own the architecture rules (`tech-design-writer`), the code checks (`code-checks-writer`) or the tests.
+This skill does not own the architecture rules (`dyso-tech-design-writer`), the code checks (`dyso-code-checks-writer`) or the tests.
 
 ## The order
 

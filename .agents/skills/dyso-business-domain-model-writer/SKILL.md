@@ -1,5 +1,5 @@
 ---
-name: business-domain-model-writer
+name: dyso-business-domain-model-writer
 description: Create or update docs/business-domain-model.md from Product Vision plus assistant-led discovery, extracting likely business language, concepts, rules, lifecycles, workflows, events, boundaries, and hard parts.
 ---
 
@@ -13,7 +13,7 @@ This skill owns the Business Domain Model only.
 
 ## Required source of truth
 
-Before doing any Business Domain Model work, read `docs/product-vision.md`. If it is missing, stop and tell the user to create it with `product-vision-writer` before continuing.
+Before doing any Business Domain Model work, read `docs/product-vision.md`. If it is missing, stop and tell the user to create it with `dyso-product-vision-writer` before continuing.
 
 Use Product Vision as the source of truth for product purpose, target user, positioning, product principles, boundaries, voice, trust expectations, and success signals.
 

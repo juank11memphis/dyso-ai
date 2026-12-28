@@ -1,5 +1,5 @@
 ---
-name: verification-suite-writer
+name: dyso-verification-suite-writer
 description: Turn one BRD's Verification Plan artifact into a runnable black-box test suite, using repo-level tooling decisions recorded in docs/verification-suite.md (researched on the web and chosen by the user when missing), and confirm every scenario runs and fails for the right reason before the app is implemented.
 ---
 
@@ -37,7 +37,7 @@ Do not read the BRD, the Product Vision, the Business Domain Model, or app code.
 
 Confirm that the project's GitHub remote and connected GitHub tools can read issues and issue artifacts. If access is missing, explain what is blocked and stop.
 
-If `docs/testability-requirements.md` is missing, stop and tell the user to create it with `testability-requirements-writer`. If the Verification Plan is missing, stop and tell the user to write it with `verification-plan-writer`.
+If `docs/testability-requirements.md` is missing, stop and tell the user to create it with `dyso-testability-requirements-writer`. If the Verification Plan is missing, stop and tell the user to write it with `dyso-verification-plan-writer`.
 
 ## Stop on upstream gaps
 
@@ -50,7 +50,7 @@ If a scenario needs something the app must provide but the testability requireme
 3. Provide this prompt, adapted:
 
 ```txt
-Use testability-requirements-writer to revise docs/testability-requirements.md. Cover what the Verification Plan on <Feature issue link> needs: <missing app guarantee>. Return to verification-suite-writer once the document is updated.
+Use dyso-testability-requirements-writer to revise docs/testability-requirements.md. Cover what the Verification Plan on <Feature issue link> needs: <missing app guarantee>. Return to dyso-verification-suite-writer once the document is updated.
 ```
 
 If a scenario is ambiguous, cannot be automated as written, or conflicts with another entry:
@@ -60,7 +60,7 @@ If a scenario is ambiguous, cannot be automated as written, or conflicts with an
 3. Provide this prompt, adapted:
 
 ```txt
-Use verification-plan-writer to revise the Verification Plan on <Feature issue link>. Fix <scenario IDs>: <why each cannot be automated as written>. Return to verification-suite-writer once the plan is updated.
+Use dyso-verification-plan-writer to revise the Verification Plan on <Feature issue link>. Fix <scenario IDs>: <why each cannot be automated as written>. Return to dyso-verification-suite-writer once the plan is updated.
 ```
 
 Never edit `docs/testability-requirements.md` or the Verification Plan yourself.
@@ -163,4 +163,4 @@ Report:
 - red-check results: each scenario ID with its failure reason, or what remains unverified
 - each superseded scenario deleted from another Feature's suite, with its file
 
-Do not commit unless the user asks. End with one concrete next action, usually setting up or updating the code checks with `code-checks-writer`, then checking with `tech-design-writer` that everything agrees before coding starts; suggest it without starting it.
+Do not commit unless the user asks. End with one concrete next action, usually setting up or updating the code checks with `dyso-code-checks-writer`, then checking with `dyso-tech-design-writer` that everything agrees before coding starts; suggest it without starting it.

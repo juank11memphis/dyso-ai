@@ -1,6 +1,6 @@
 ---
-name: design-reviewer
-description: Review a feature's Tech Design and docs/architecture.md once, in a fresh session, before any code is written, then show the user the design problems it found and interview them one problem at a time, each with a simple and an advanced option and a pick, before tech-design-writer applies the decisions. Looks only at how the code will be designed, such as business rules placed in the wrong kind of code, steps every page or route would have to copy, and cross-cutting pieces nobody decided on purpose; never at whether the design meets the BRD or the tests. Use right after tech-design-writer publishes a Tech Design, or when the user asks for a review of a design.
+name: dyso-design-reviewer
+description: Review a feature's Tech Design and docs/architecture.md once, in a fresh session, before any code is written, then show the user the design problems it found and interview them one problem at a time, each with a simple and an advanced option and a pick, before dyso-tech-design-writer applies the decisions. Looks only at how the code will be designed, such as business rules placed in the wrong kind of code, steps every page or route would have to copy, and cross-cutting pieces nobody decided on purpose; never at whether the design meets the BRD or the tests. Use right after dyso-tech-design-writer publishes a Tech Design, or when the user asks for a review of a design.
 ---
 
 # Design Reviewer
@@ -11,7 +11,7 @@ Catch, once per feature, the design problems that would become code quality prob
 
 The design is the user's: every decision in it was settled with them. So this review only reports. Every finding goes to the user with options and a recommendation, and the user decides what changes.
 
-**This is not a requirements check.** `tech-design-writer` checks the design against the BRD, the Verification Plan, the suite and the testability requirements. Never report a missing acceptance criterion, a gap in the BRD or a conflict with a test.
+**This is not a requirements check.** `dyso-tech-design-writer` checks the design against the BRD, the Verification Plan, the suite and the testability requirements. Never report a missing acceptance criterion, a gap in the BRD or a conflict with a test.
 
 **It is not a bug hunt or a test review either.** Never report security holes, race conditions or behavior the app gets wrong, and never review `Rules to unit test`.
 
@@ -19,12 +19,12 @@ There is **one review**. Never review the design again after the user's changes,
 
 ## The order
 
-1. `tech-design-writer` publishes the Tech Design, with any change to `docs/architecture.md`.
+1. `dyso-tech-design-writer` publishes the Tech Design, with any change to `docs/architecture.md`.
 2. **Review:** a reviewer in a fresh session, which did not write the design, reviews it and writes the report.
 3. **Findings:** the user sees every problem, one line each.
 4. **Interview:** the user decides each problem, one question at a time.
-5. **Apply:** `tech-design-writer` applies the decisions and republishes.
-6. The work goes on to the Verification Plan, as `tech-design-writer` says.
+5. **Apply:** `dyso-tech-design-writer` applies the decisions and republishes.
+6. The work goes on to the Verification Plan, as `dyso-tech-design-writer` says.
 
 When the user starts this skill, review in this session, then go on to the findings and the interview. A session that wrote the design never reviews it: it starts the reviewer as a fresh agent or session, with the strongest model it can use, and gives it only the Feature issue, with no summary or defense of the design. The reviewer returns the report, and the session that started it takes steps 3 to 5, following this skill. If it cannot start a reviewer, it tells the user that the review is pending.
 
@@ -110,7 +110,7 @@ Use this format:
 
 **Apply.** Once every problem is decided:
 
-1. Apply the decisions to the Tech Design and `docs/architecture.md`, as `tech-design-writer` describes, and republish.
+1. Apply the decisions to the Tech Design and `docs/architecture.md`, as `dyso-tech-design-writer` describes, and republish.
 2. If the design changed, run its check against the tests again.
 3. Stop. Do not ask for another review.
 

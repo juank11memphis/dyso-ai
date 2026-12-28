@@ -2,7 +2,7 @@
 
 > **Keep the domain pure, let the application orchestrate, let adapters translate, and keep dependencies pointing inward.**
 
-How I like back-end code structured: where code belongs and how modules, layers and boundaries are shaped. This is a reference, not a skill: point `tech-design-writer` to it when it asks how to organize a repository, and it writes the rules into the `Code layout` section of `docs/architecture.md`. After that, agents follow `docs/architecture.md`, and nothing reads this file again.
+How I like back-end code structured: where code belongs and how modules, layers and boundaries are shaped. This is a reference, not a skill: point `dyso-tech-design-writer` to it when it asks how to organize a repository, and it writes the rules into the `Code layout` section of `docs/architecture.md`. After that, agents follow `docs/architecture.md`, and nothing reads this file again.
 
 It does not cover front-end component architecture. Server-rendered pages are driving adapters: they call the application and render its result.
 
@@ -15,7 +15,7 @@ Modules are listed in `docs/architecture.md`, and code is named in the language 
 - Use the domain model's ubiquitous language for modules, entities, value objects and use cases.
 - Never use technical buckets such as `utils`, `api`, `db`, `services` or `helpers` as modules.
 
-Adding a module is a repo-level decision owned by `tech-design-writer`: when a task needs a business capability no listed module covers, follow that skill instead of choosing one yourself. Do not edit `docs/business-domain-model.md`.
+Adding a module is a repo-level decision owned by `dyso-tech-design-writer`: when a task needs a business capability no listed module covers, follow that skill instead of choosing one yourself. Do not edit `docs/business-domain-model.md`.
 
 A module is a source-ownership boundary, not a separate service, package, database or deployable.
 

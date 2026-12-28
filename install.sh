@@ -18,8 +18,16 @@ target=$(cd "$target" && pwd)
 [ "$target" != "$src" ] || { echo "target is the harness itself" >&2; exit 1; }
 
 version_file="$target/.dyso-ai-version"
-version=$(git -C "$src" rev-parse --short HEAD 2>/dev/null || echo unknown)
-if [ -n "$(git -C "$src" status --porcelain 2>/dev/null)" ]; then version="$version-dirty"; fi
+# Only an unmodified release is recorded as its plain number. Any other clone gets a suffix, such as 1.0.0-dev.c220091.
+version=$(sed -n 's/^  "version": "\(.*\)",*$/\1/p' "$src/package.json")
+[ -n "$version" ] || { echo "no version in $src/package.json" >&2; exit 1; }
+if [ -e "$src/.git" ]; then
+  changes=$(git -C "$src" status --porcelain)
+  if [ -n "$changes" ] || ! git -C "$src" tag --points-at HEAD | grep -qxF "v$version"; then
+    version="$version-dev.$(git -C "$src" rev-parse --short HEAD)"
+    [ -z "$changes" ] || version="$version.dirty"
+  fi
+fi
 
 warnings=""
 warn() { warnings="$warnings
@@ -85,8 +93,8 @@ if [ ! -e "$target/AGENTS.md" ]; then
   cp "$src/templates/AGENTS.md" "$target/AGENTS.md"
   say "  created: AGENTS.md (fill in the project overview)"
 else
-  if ! grep -q '^## Implementing a BRD' "$target/AGENTS.md"; then
-    warn "AGENTS.md exists and was left alone. Compare it with $src/templates/AGENTS.md and merge what it lacks, such as the 'Where to find things' table and the 'Implementing a BRD' steps."
+  if ! grep -q '^<!-- dyso-ai:start' "$target/AGENTS.md"; then
+    warn "AGENTS.md exists and was left alone. Copy the part between the dyso-ai:start and dyso-ai:end markers, markers included, from $src/templates/AGENTS.md. Remove any older 'Where to find things' and 'Implementing a BRD' sections, which use the old skill names."
   fi
 fi
 if [ ! -e "$target/CLAUDE.md" ]; then
