@@ -1,5 +1,5 @@
 ---
-name: verification-plan-writer
+name: dyso-verification-plan-writer
 description: Write a human-reviewed, implementation-agnostic black-box verification plan for one BRD, from its acceptance criteria and docs/testability-requirements.md only, published as a Verification Plan artifact on the BRD's GitHub Feature issue.
 ---
 
@@ -42,7 +42,7 @@ Read only these sources:
 
 Do not read the Product Vision, the Business Domain Model, or app code. The BRD is self-contained, and scenarios must depend only on the BRD and the testability requirements, so they work against any implementation.
 
-If the BRD is missing, stop and tell the user to define it with `business-requirements-writer`. If `docs/testability-requirements.md` is missing, stop and tell the user to create it with `testability-requirements-writer`.
+If the BRD is missing, stop and tell the user to define it with `dyso-business-requirements-writer`. If `docs/testability-requirements.md` is missing, stop and tell the user to create it with `dyso-testability-requirements-writer`.
 
 ## Stop on upstream gaps
 
@@ -55,7 +55,7 @@ If an acceptance criterion depends on an external system, public interface, or c
 3. Provide this prompt, adapted:
 
 ```txt
-Use testability-requirements-writer to revise docs/testability-requirements.md. Cover what this BRD needs: <external systems, public interfaces, or conditions>, from <Feature issue link>. Return to verification-plan-writer once the document is updated.
+Use dyso-testability-requirements-writer to revise docs/testability-requirements.md. Cover what this BRD needs: <external systems, public interfaces, or conditions>, from <Feature issue link>. Return to dyso-verification-plan-writer once the document is updated.
 ```
 
 If an acceptance criterion cannot be checked from outside, is ambiguous, or conflicts with another entry:
@@ -65,7 +65,7 @@ If an acceptance criterion cannot be checked from outside, is ambiguous, or conf
 3. Provide this prompt, adapted:
 
 ```txt
-Use business-requirements-writer to revise the BRD on <Feature issue link>. Fix <acceptance criterion IDs>: <why each cannot be tested as written>. Return to verification-plan-writer once the BRD is updated.
+Use dyso-business-requirements-writer to revise the BRD on <Feature issue link>. Fix <acceptance criterion IDs>: <why each cannot be tested as written>. Return to dyso-verification-plan-writer once the BRD is updated.
 ```
 
 ## Output location
@@ -152,8 +152,8 @@ Summary of each scenario's `Covers` line.
 - Use the BRD's terms exactly, and the BRD's subject name for the product.
 - Give each scenario a stable `TS-01` identifier. Preserve existing IDs when editing or reordering; never renumber or reuse removed IDs. When an acceptance criterion is removed from the BRD, remove its scenarios and retire their IDs.
 - Keep each scenario short: a few steps and one or two expected results.
-- Copy every entry of the BRD's `Supersedes` section into the plan's `Supersedes` section, so `verification-suite-writer` can retire those scenarios without reading the BRD. Omit the section when the BRD has none.
+- Copy every entry of the BRD's `Supersedes` section into the plan's `Supersedes` section, so `dyso-verification-suite-writer` can retire those scenarios without reading the BRD. Omit the section when the BRD has none.
 
 ## Final response behavior
 
-Report the confirmed Feature issue and Verification Plan artifact links, or the blocked action if publication remains uncertain. Briefly list what changed in bullets. End with one concrete, context-appropriate next action for the user, usually implementing automated tests from this plan with `verification-suite-writer`; suggest it without starting it. Do not paste the full plan unless requested.
+Report the confirmed Feature issue and Verification Plan artifact links, or the blocked action if publication remains uncertain. Briefly list what changed in bullets. End with one concrete, context-appropriate next action for the user, usually implementing automated tests from this plan with `dyso-verification-suite-writer`; suggest it without starting it. Do not paste the full plan unless requested.

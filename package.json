@@ -1,0 +1,6 @@
+{
+  "name": "dyso-ai",
+  "version": "1.0.0",
+  "description": "An AI-augmented development harness for Claude Code and Codex",
+  "private": true
+}

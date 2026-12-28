@@ -6,6 +6,8 @@
 
 <What this app is and who it is for, in two or three sentences.>
 
+<!-- dyso-ai:start. An update replaces everything up to dyso-ai:end. Write your own instructions outside these markers. -->
+
 ## Where to find things
 
 Read what the task needs, when it needs it. These are the sources of truth: follow them, and do not copy their rules here.
@@ -31,14 +33,14 @@ If a decision you need is in none of these, ask the user. Once it is settled, re
 
 Being asked to implement a BRD is approval for every step here, including commits, the push, the pull request and the reviewer. Do them in order, without asking between them. `<base>` is the commit on `main` that the feature branch starts from.
 
-1. **Build.** Create a branch from an up-to-date `main`. Do every item of the Tech Design's checklist, as the `tech-design-writer` skill says under "When coding".
+1. **Build.** Create a branch from an up-to-date `main`. Do every item of the Tech Design's checklist, as the `dyso-tech-design-writer` skill says under "When coding".
 2. **Get to green.** Work until all three pass. Fix the code, never a test or a check:
    - the code checks in `docs/code-checks.md`
    - the acceptance tests in `docs/verification-suite.md`
    - the Tech Design's checklist, with its command in `docs/code-checks.md`, except for deviations you will report
 3. **Prove the tests are untouched.** Commit, then run `scripts/check-acceptance-untouched.sh <base>`. If it fails, restore `acceptance/` from `<base>` and go back to step 2. The files under "Protected files" in `docs/code-checks.md` must not change either.
 4. **Open the pull request** into `main`. Link the Feature issue, and give the result of each command above, every deviation from the design and why.
-5. **Get the one review.** Start a reviewer in a fresh session, as the `code-reviewer` skill and `docs/code-review.md` say. Never review your own code, and never ask for a second review.
+5. **Get the one review.** Start a reviewer in a fresh session, as the `dyso-code-reviewer` skill and `docs/code-review.md` say. Never review your own code, and never ask for a second review.
 6. **Make the one round of changes.** Do or decline each request, with a reason. Then repeat steps 2 and 3, and push.
 7. **Finish.** Wait for the pull request's GitHub checks to pass. Add to the pull request what the review asked for, what was done or declined, and anything it left for the user. Then report to the user. Never merge: the user does.
 
@@ -49,6 +51,8 @@ Stop and ask the user only when:
 - a step cannot run, such as when Docker is missing or the reviewer cannot be started
 
 The feature is not done while any step is missing. If you stop early, say which steps are left.
+
+<!-- dyso-ai:end -->
 
 ## Security and safety
 

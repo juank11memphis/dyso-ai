@@ -1,5 +1,5 @@
 ---
-name: tech-design-writer
+name: dyso-tech-design-writer
 description: Settle a project's architecture and technology with the user, in an interview, and apply them when coding. Keeps the repo-level docs/architecture.md (where the app is deployed, code layout, logging and error handling, resiliency, architecture decisions, modules and technology) and one Tech Design per BRD (its decisions, cross-module flows, the rules worth a unit test, and a checklist of every file to create, change, refactor or delete, naming each unit of code with its kind from the code layout), published as a Tech Design artifact on the BRD's GitHub Feature issue. Use after a BRD is written, to design the feature; to change a repo-level architecture or technology decision; to check that a design, its Verification Plan, suite and testability requirements agree before coding starts; and before any coding task that writes or changes application code, to follow docs/architecture.md (and, for a BRD, its Tech Design) and to ask the user when a needed decision is missing.
 ---
 
@@ -75,9 +75,9 @@ Read:
 - `docs/product-vision.md`, if present, for where the product is heading.
 - The existing code: manifests and config (such as the package manifest, build and compiler settings, and container files), the module folders, the composition root and the entrypoints, to see what technology, modules and units of code already exist. Then read the files this feature will touch, enough to name each file to create, change, refactor or delete. Do not read code the feature does not touch.
 
-If the BRD is missing, stop and tell the user to define it with `business-requirements-writer`. If `docs/business-domain-model.md` is missing, stop and tell the user to create it with `business-domain-model-writer`: it holds the business language and areas the design builds on.
+If the BRD is missing, stop and tell the user to define it with `dyso-business-requirements-writer`. If `docs/business-domain-model.md` is missing, stop and tell the user to create it with `dyso-business-domain-model-writer`: it holds the business language and areas the design builds on.
 
-Never edit the domain model or the BRD. When the sources or the interview show a business gap or contradiction in either, such as a concept two subdomains both claim or a rule the design needs but neither states, name it and stop: the user fixes it with `business-domain-model-writer` or `business-requirements-writer`, then the design continues from the fixed source.
+Never edit the domain model or the BRD. When the sources or the interview show a business gap or contradiction in either, such as a concept two subdomains both claim or a rule the design needs but neither states, name it and stop: the user fixes it with `dyso-business-domain-model-writer` or `dyso-business-requirements-writer`, then the design continues from the fixed source.
 
 ### The interview
 
@@ -94,7 +94,7 @@ The interview is mandatory: ask at least one explicit question before writing, e
 
 **2. Then technology.** Only after the architecture is settled, choose the technology it needs that `docs/architecture.md` does not record yet, such as a background job runner because work moved out of the request, or how to reach a new external system. Each choice serves an architecture decision; never let a library shape the architecture.
 
-**3. Last, the rules to unit test.** Propose the short list of this feature's rules that deserve a unit test, following "Which rules to test" in the `unit-test-writer` skill, each with its reason in a few words. Ask the user to approve or change the list as a whole, as one question without options. If `docs/architecture.md` records no unit test runner or mutation testing tool and the list is not empty, settle them as technology choices.
+**3. Last, the rules to unit test.** Propose the short list of this feature's rules that deserve a unit test, following "Which rules to test" in the `dyso-unit-test-writer` skill, each with its reason in a few words. Ask the user to approve or change the list as a whole, as one question without options. If `docs/architecture.md` records no unit test runner or mutation testing tool and the list is not empty, settle them as technology choices.
 
 Running the interview, with every question in the format of "How to ask":
 
@@ -105,7 +105,7 @@ Running the interview, with every question in the format of "How to ask":
 - Resolve every decision before writing. Do not write a document with open questions.
 - Once every decision is settled, check the design as in "Checking the design against the tests", and resolve each conflict with the user.
 - Before writing, check in once in the spirit of: "I am clear on my end. Is there anything else you want to cover before I write it?"
-- After publishing a new Tech Design, get it reviewed once, as the `design-reviewer` skill describes, and settle each of its problems with the user before your final response. A revision gets no review of its own.
+- After publishing a new Tech Design, get it reviewed once, as the `dyso-design-reviewer` skill describes, and settle each of its problems with the user before your final response. A revision gets no review of its own.
 
 For a revision, start from the existing Tech Design. State what changed in the BRD, `docs/architecture.md` or the code since it was written, and ask about that only.
 
@@ -140,15 +140,15 @@ Read `docs/testability-requirements.md`, `docs/verification-suite.md`, `docs/cod
 2. **Testability requirements:** does the design respect each one, and does each thing the design adds that tests must reach, such as an external system or work that finishes after a request, have one?
 3. **This BRD's plan and suite,** when they exist: does every acceptance criterion have a scenario, and can the design satisfy each scenario? Do the plan and the suite match the current BRD and testability requirements?
 4. **Code checks,** when `docs/code-checks.md` exists: does every rule in `docs/architecture.md` that code can break have a check or an entry under `Needs a reviewer`, and can the design be built as written without breaking a check?
-5. **Code review:** does `docs/code-review.md` exist? If not, the fix is setting it up with `code-reviewer`.
+5. **Code review:** does `docs/code-review.md` exist? If not, the fix is setting it up with `dyso-code-reviewer`.
 6. **Independence:** does any scenario or testability requirement force an internal choice of this design, such as a data format only the app sees? Tests should accept any design that meets the BRD.
 
 Report as a TLDR: **Ready** or **Not ready**, then one line per conflict: what contradicts what, and who fixes it.
 
 - **The design is wrong:** fix it here, with the user.
-- **A test document or the suite is wrong:** name the skill that owns it: `testability-requirements-writer`, `verification-plan-writer` or `verification-suite-writer`. Never edit them here, and never suggest weakening a test only to fit the design.
-- **A code check is missing or wrong:** `code-checks-writer` fixes it.
-- **The BRD is unclear:** the user fixes it with `business-requirements-writer`.
+- **A test document or the suite is wrong:** name the skill that owns it: `dyso-testability-requirements-writer`, `dyso-verification-plan-writer` or `dyso-verification-suite-writer`. Never edit them here, and never suggest weakening a test only to fit the design.
+- **A code check is missing or wrong:** `dyso-code-checks-writer` fixes it.
+- **The BRD is unclear:** the user fixes it with `dyso-business-requirements-writer`.
 
 Do not publish a design that contradicts an existing test or testability requirement until the user decides which one changes. Run the check before coding again after any of these documents changes.
 
@@ -233,11 +233,11 @@ For BRD work, if `docs/architecture.md` is missing in a repository with code, in
 
 When the code shows an item is wrong or the checklist is incomplete, such as a unit an acceptance criterion needs but the design lacks, or one that cannot work as drawn, make the smallest change that fits its decisions and continue. Never drop an item silently.
 
-For BRD work, write the unit tests for the design's `Rules to unit test`, and no others, with the `unit-test-writer` skill.
+For BRD work, write the unit tests for the design's `Rules to unit test`, and no others, with the `dyso-unit-test-writer` skill.
 
 For BRD work, if `docs/code-checks.md` exists, follow its `For the implementer` section: the work is done only when its checks and the acceptance tests both pass, with the checks run again after the last change.
 
-When the task implements a BRD, it then gets one review and one round of changes, as the `code-reviewer` skill describes.
+When the task implements a BRD, it then gets one review and one round of changes, as the `dyso-code-reviewer` skill describes.
 
 For BRD work, before finishing, go through the checklist item by item against your changes. In the final message, report every item as done or deviated; for each deviation, what the item said, what you did instead, and why. Then list each addition: a file you changed that no item names, and why. Do not edit the Tech Design during a coding task; the user decides whether to update it.
 
@@ -264,7 +264,7 @@ After a design, report the confirmed Tech Design artifact link, or the blocked a
 
 Include the design review: each problem, and whether it was changed or kept. Include the result of the check against the tests: what the user must change in other documents because of this design, and which skill changes it.
 
-End with one next action, suggested without starting it: revising `docs/testability-requirements.md` with `testability-requirements-writer` when the design added an external system or changed one it relies on; otherwise writing the Verification Plan with `verification-plan-writer`, or revising it if the BRD changed. Then name the stages that follow: `verification-suite-writer`, `code-checks-writer`, then the check before coding with this skill, then implementation.
+End with one next action, suggested without starting it: revising `docs/testability-requirements.md` with `dyso-testability-requirements-writer` when the design added an external system or changed one it relies on; otherwise writing the Verification Plan with `dyso-verification-plan-writer`, or revising it if the BRD changed. Then name the stages that follow: `dyso-verification-suite-writer`, `dyso-code-checks-writer`, then the check before coding with this skill, then implementation.
 
 After a check before coding, end with the first fix and its skill when not ready, or with implementation when ready.
 

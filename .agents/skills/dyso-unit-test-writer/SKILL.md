@@ -1,5 +1,5 @@
 ---
-name: unit-test-writer
+name: dyso-unit-test-writer
 description: Write a few strong unit tests for the rules that deserve them, take what is correct from the requirements instead of the code, and use mutation testing to prove that each test catches real mistakes. Use when coding a BRD whose Tech Design lists rules under "Rules to unit test", and when the user asks for unit tests, such as for a bug fix. Outside a BRD, write unit tests only when the user asks.
 ---
 

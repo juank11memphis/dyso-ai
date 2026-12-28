@@ -1,9 +1,9 @@
 ---
-name: clean-code
+name: dyso-clean-code
 description: Keep code clean as it grows - small files, focused units, no repeated logic, and refactoring as you go. Use for any coding task that writes or changes application code.
 ---
 
-# clean-code
+# dyso-clean-code
 
 Apply these rules to every file you create or change, unless a more specific repo rule overrides them.
 

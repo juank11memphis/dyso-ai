@@ -1,5 +1,5 @@
 ---
-name: testability-requirements-writer
+name: dyso-testability-requirements-writer
 description: Create or update the repo-level docs/testability-requirements.md, which states what the app must provide so black-box tests can reach it from outside (start command, test mode, fakes for external systems, public interfaces, state reset), covering every BRD in the repository.
 ---
 
@@ -28,7 +28,7 @@ Before doing any work, read:
 - The existing `docs/testability-requirements.md`, if present.
 - `docs/architecture.md`, for the external systems the app uses and the protocol or API it reaches each one through.
 
-If the Business Domain Model is missing, stop and tell the user to create it with `business-domain-model-writer`. If no BRD exists yet, stop and tell the user to define one with `business-requirements-writer`.
+If the Business Domain Model is missing, stop and tell the user to create it with `dyso-business-domain-model-writer`. If no BRD exists yet, stop and tell the user to define one with `dyso-business-requirements-writer`.
 
 From the BRDs, identify:
 
@@ -37,7 +37,7 @@ From the BRDs, identify:
 - each failure or unusual condition an acceptance criterion requires from an external system, such as a cancelled or failed sign-in, or a user with missing profile data
 - state that tests must be able to start from or reset, such as a first-time versus returning user
 
-Which external system, provider and API the app uses, and whether work finishes inside a request or later, are design decisions recorded in `docs/architecture.md`. Write fakes and timing rules for what it records; never choose them yourself. If a BRD needs an external system, or a decision about one, that `docs/architecture.md` does not record, stop and tell the user to design that feature first with `tech-design-writer`.
+Which external system, provider and API the app uses, and whether work finishes inside a request or later, are design decisions recorded in `docs/architecture.md`. Write fakes and timing rules for what it records; never choose them yourself. If a BRD needs an external system, or a decision about one, that `docs/architecture.md` does not record, stop and tell the user to design that feature first with `dyso-tech-design-writer`.
 
 ## Visibility boundary
 
@@ -164,4 +164,4 @@ Create the `docs/` directory if needed. If the file already exists, read it befo
 
 ## Final response behavior
 
-After writing the file, name the path, then briefly list what changed in bullets. End with one concrete, context-appropriate next action for the user; suggest it without starting it. If a revision changed or removed TR entries, check each Feature issue's `Verification Plan` artifact for scenarios that cite them; when any do, the next action is to revise those plans with `verification-plan-writer`, naming the affected Feature issues. Otherwise, the next action is usually verification planning with `verification-plan-writer` for the BRD that prompted the change. Do not paste the full document unless requested.
+After writing the file, name the path, then briefly list what changed in bullets. End with one concrete, context-appropriate next action for the user; suggest it without starting it. If a revision changed or removed TR entries, check each Feature issue's `Verification Plan` artifact for scenarios that cite them; when any do, the next action is to revise those plans with `dyso-verification-plan-writer`, naming the affected Feature issues. Otherwise, the next action is usually verification planning with `dyso-verification-plan-writer` for the BRD that prompted the change. Do not paste the full document unless requested.

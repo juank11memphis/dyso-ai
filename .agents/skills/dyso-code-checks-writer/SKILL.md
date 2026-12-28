@@ -1,5 +1,5 @@
 ---
-name: code-checks-writer
+name: dyso-code-checks-writer
 description: Turn the repository's architecture into deterministic code checks that run with one command, such as import rules between layers and modules, dropped errors, duplicated or unused code, and unsafe migrations. Chooses the tools for the project's stack with the user, proves that every check fails on a bad example, and records the rules in docs/code-checks.md. Use after a Tech Design and its verification suite are written and before coding; when docs/architecture.md changes; or when the same mistake keeps coming back and a check could stop it.
 ---
 
@@ -13,7 +13,7 @@ A check gives the same answer every time for the same code. Anything that needs 
 
 This skill owns the checks, their configuration and `docs/code-checks.md`. It does not own:
 
-- **The architecture rules:** `docs/architecture.md`, kept by `tech-design-writer`. This skill enforces them and never adds, changes or loosens one.
+- **The architecture rules:** `docs/architecture.md`, kept by `dyso-tech-design-writer`. This skill enforces them and never adds, changes or loosens one.
 - **Behavior:** the Verification Plan and the verification suite.
 - **App code.** Never change it to make a check pass.
 
@@ -26,7 +26,7 @@ Read:
 - The manifests and the configuration of existing tools, such as the linter, formatter, type checker and continuous integration.
 - The source tree, if code exists.
 
-If `docs/architecture.md` is missing, or has no `Code layout` section, stop and tell the user to create it with `tech-design-writer`. If a rule is too vague to check, or the document does not say which modules each module may call, name it and tell the user to settle it there.
+If `docs/architecture.md` is missing, or has no `Code layout` section, stop and tell the user to create it with `dyso-tech-design-writer`. If a rule is too vague to check, or the document does not say which modules each module may call, name it and tell the user to settle it there.
 
 ## Two modes
 
@@ -51,7 +51,7 @@ Go through every group. For each item, use a tool the project has, choose one, o
 - Errors are never dropped silently, and an error that wraps another keeps its cause.
 - Asynchronous work is always awaited or deliberately handed off.
 - Every case of a closed set of values is handled.
-- Logging goes only through the logger `Logging and errors` names. If that section is missing, tell the user to settle it with `tech-design-writer`.
+- Logging goes only through the logger `Logging and errors` names. If that section is missing, tell the user to settle it with `dyso-tech-design-writer`.
 - Log calls never pass a field that section says is never logged, matched by its exact name, such as `email` or `token`. A check sees names, not values, so also list this rule for a reviewer.
 - Calls to external systems set the timeout `Resiliency` requires, and retries happen only in the place it names, where a tool can tell. Otherwise list them for a reviewer.
 - Limits on file length, function length and complexity.
@@ -67,7 +67,7 @@ Go through every group. For each item, use a tool the project has, choose one, o
 - Database migrations that delete or rewrite stored data without the user's approval, recorded in a protected file.
 - Cascades and triggers, which make the database delete or change records on its own, without the same approval.
 
-**Unit tests,** when the project has them, run as part of the same command. Mocking the project's own modules fails. Mutation testing is not a check: it needs judgment, and `unit-test-writer` runs it once per feature.
+**Unit tests,** when the project has them, run as part of the same command. Mocking the project's own modules fails. Mutation testing is not a check: it needs judgment, and `dyso-unit-test-writer` runs it once per feature.
 
 **The Tech Design's checklist:** a separate command that takes a design and the commit the feature started from, and fails when a file the checklist names was not created, changed or deleted as it says. It is separate because it needs to know the feature; the other checks never do.
 
@@ -163,4 +163,4 @@ Report as a TLDR:
 - violations in existing code, per check
 - what needs a reviewer
 
-Do not commit unless the user asks. End with one next action: the check before coding with `tech-design-writer`. Suggest it without starting it.
+Do not commit unless the user asks. End with one next action: the check before coding with `dyso-tech-design-writer`. Suggest it without starting it.

@@ -56,7 +56,7 @@ This is the plan. It fixes this feature's architecture decisions and lists, as a
 - For each external system the feature uses, a decision says what happens when it is slow or down, unless the defaults in `docs/architecture.md` already settle it.
 - Write `Rejected` only for alternatives a reasonable implementer might otherwise pick.
 - Add a cross-module flow only for actions that span modules. Omit a section with no entries, except `Rules to unit test`.
-- `Rules to unit test` lists only rules that qualify under "Which rules to test" in the `unit-test-writer` skill, each approved by the user. When none qualifies, write "None".
+- `Rules to unit test` lists only rules that qualify under "Which rules to test" in the `dyso-unit-test-writer` skill, each approved by the user. When none qualifies, write "None".
 
 ### Checklist rules
 
