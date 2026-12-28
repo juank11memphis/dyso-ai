@@ -13,7 +13,7 @@ An AI-augmented development harness for Claude Code and Codex: shared skills, ag
 | Templates: the app's `AGENTS.md` and code layouts | `templates/` |
 | Agent config (GitHub MCP, write approvals) | `.mcp.json`, `.claude/settings.json`, `.codex/config.toml` |
 | Acceptance-suite guard | `scripts/check-acceptance-untouched.sh` |
-| Installer | `install.sh` |
+| Installer, for the terminal and as a library | `install.sh`, `installer/` |
 
 ## Workflow
 
@@ -55,13 +55,15 @@ Work outside the BRD pipeline, such as a bug fix, a refactor or a quick change y
 
 ## Install
 
+You need Node.js 20 or newer.
+
 ```sh
 git clone git@github.com:juank11memphis/dyso-ai.git
-git -C dyso-ai checkout v1.0.0
+git -C dyso-ai checkout v1.1.0
 ./dyso-ai/install.sh path/to/your-repo
 ```
 
-Pick the newest version from the repository's tags. `.dyso-ai-version` in your repo records the one you installed. From a commit that isn't a release, it records something like `1.0.0-dev.c220091`.
+Pick the newest version from the repository's tags. `.dyso-ai-version` in your repo records the one you installed. From a commit that isn't a release, it records something like `1.1.0-dev.c220091`.
 
 Then, in your repo:
 
@@ -71,7 +73,25 @@ Then, in your repo:
 
 **To update,** run `git fetch --tags` in `dyso-ai`, check out the newer version and run `install.sh` again. It never touches your code, `docs/` or `acceptance/`.
 
-In `AGENTS.md`, the part between the `dyso-ai:start` and `dyso-ai:end` markers belongs to dyso-ai. Write your own instructions outside it.
+### What it keeps
+
+- **`AGENTS.md` and `CLAUDE.md`:** all your content stays. `AGENTS.md` gets one section between the `dyso-ai:start` and `dyso-ai:end` markers, and `CLAUDE.md` gets a reference to `AGENTS.md`. An update replaces what is between the markers, so write your own instructions outside them.
+- **Skills:** yours stay unchanged. dyso-ai's start with `dyso-`, and an update replaces only those it installed.
+- **Agent settings:** your values win, and only missing ones are added.
+
+Whatever could not be added is listed at the end, with the reason.
+
+### As a library
+
+```js
+import { needs, plan, version } from "dyso-ai";
+```
+
+`plan` takes what `needs` asks for and returns every change to make. It reads and writes nothing in the repository itself. The types are in `installer/index.d.ts`.
+
+## Development
+
+`npm test` runs the unit tests. There is nothing to install first.
 
 ## Releases
 
@@ -81,4 +101,4 @@ Versions are `MAJOR.MINOR.PATCH`:
 - **Minor:** new or changed skills or features.
 - **Patch:** fixes.
 
-To release, set `version` in `package.json` in a pull request, merge it, and tag that commit with the same number and a `v`, such as `v1.0.0`.
+To release, set `version` in `package.json` in a pull request, merge it, and tag that commit with the same number and a `v`, such as `v1.1.0`.

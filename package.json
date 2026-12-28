@@ -1,6 +1,31 @@
 {
   "name": "dyso-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "An AI-augmented development harness for Claude Code and Codex",
-  "private": true
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./installer/index.d.ts",
+      "default": "./installer/index.js"
+    }
+  },
+  "bin": "./installer/cli.js",
+  "files": [
+    ".agents/skills",
+    ".claude/settings.json",
+    ".codex/config.toml",
+    ".mcp.json",
+    "installer",
+    "!installer/plan.test.js",
+    "!installer/fixtures",
+    "scripts/check-acceptance-untouched.sh",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
