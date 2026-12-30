@@ -69,7 +69,7 @@ Go through every group. For each item, use a tool the project has, choose one, o
 
 **Unit tests,** when the project has them, run as part of the same command. Mocking the project's own modules fails. Mutation testing is not a check: it needs judgment, and `dyso-unit-test-writer` runs it once per feature.
 
-**The Tech Design's checklist:** a separate command that takes a design and the commit the feature started from, and fails when a file the checklist names was not created, changed or deleted as it says. It is separate because it needs to know the feature; the other checks never do.
+**The Tech Design's checklist:** a separate command that takes a design and the commit its implementation started from (`<base>` in `AGENTS.md`), and fails when a file the checklist names was not created, changed or deleted as it says. It is separate because it needs to know the feature; the other checks never do.
 
 ## Choosing tools
 
@@ -87,6 +87,7 @@ How to ask the user:
 
 ## Writing the checks
 
+- **One branch per BRD.** When this is part of preparing a BRD, write on that BRD's branch, created from an up-to-date `main` if it does not exist yet. Its implementation continues there and ships in the same pull request. Never put the preparation on a separate branch or open a pull request for it.
 - **Write rules about the layout, not about today's files.** Match kinds of code and folders by pattern, so a module added later is covered without a new rule. Everything not allowed is forbidden, modules included.
 - **Keep one source for which module may call which:** `docs/architecture.md`. Have the checks read it from there. If a tool needs its own copy, add a check that fails when the copy and the document differ.
 - **Every message teaches the fix:** what is wrong, what to do instead, and when to stop and ask. For example: "`orders` may not use `billing`. It may use: `catalog`. If the feature needs this call, stop and ask the user."

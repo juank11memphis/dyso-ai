@@ -24,11 +24,11 @@ This skill does not own the architecture rules (`dyso-tech-design-writer`), the 
 3. The coding agent implements the report.
 4. The code checks and the acceptance tests pass again. The work is done.
 
-If the task or the tool running it says the review happens separately, the coding agent stops after step 1. Otherwise it starts the reviewer itself, as a fresh agent or session with the model `docs/code-review.md` names, and gives it only the Feature issue and the commit the work started from: no summary or defense of the code. If it cannot start one, it tells the user that the review is pending. It never reviews its own code in the same session.
+If the task or the tool running it says the review happens separately, the coding agent stops after step 1. Otherwise it starts the reviewer itself, as a fresh agent or session with the model `docs/code-review.md` names, and gives it only the Feature issue and the commit the implementation started from (`<base>` in `AGENTS.md`): no summary or defense of the code. If it cannot start one, it tells the user that the review is pending. It never reviews its own code in the same session.
 
 ## Choices the user makes
 
-`docs/code-review.md` records them once per repository, before the first feature is coded, because the review itself usually runs with nobody there to answer. To set it up, ask the user one question at a time, 60 words at most, each with your recommendation, and write the file. Do not commit unless the user asks.
+`docs/code-review.md` records them once per repository, before the first feature is coded, because the review itself usually runs with nobody there to answer. To set it up, ask the user one question at a time, 60 words at most, each with your recommendation, and write the file. When this is part of preparing a BRD, write on that BRD's branch, created from an up-to-date `main` if it does not exist yet. Its implementation continues there and ships in the same pull request. Never put the preparation on a separate branch or open a pull request for it. Do not commit unless the user asks.
 
 When reviewing, never ask these questions. If the file is missing, use the recommendations, and say so in the report's first line.
 

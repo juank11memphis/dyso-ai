@@ -162,6 +162,8 @@ docs/testability-requirements.md
 
 Create the `docs/` directory if needed. If the file already exists, read it before revising and treat the request as a revision.
 
+When this is part of preparing a BRD, write on that BRD's branch, created from an up-to-date `main` if it does not exist yet. Its implementation continues there and ships in the same pull request. Never put the preparation on a separate branch or open a pull request for it.
+
 ## Final response behavior
 
 After writing the file, name the path, then briefly list what changed in bullets. End with one concrete, context-appropriate next action for the user; suggest it without starting it. If a revision changed or removed TR entries, check each Feature issue's `Verification Plan` artifact for scenarios that cite them; when any do, the next action is to revise those plans with `dyso-verification-plan-writer`, naming the affected Feature issues. Otherwise, the next action is usually verification planning with `dyso-verification-plan-writer` for the BRD that prompted the change. Do not paste the full document unless requested.

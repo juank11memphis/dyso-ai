@@ -29,17 +29,28 @@ Ad-hoc work outside a BRD, such as a bug fix or a small change asked for directl
 
 If a decision you need is in none of these, ask the user. Once it is settled, record it in the document that owns it, not only in the chat.
 
+## One branch and one pull request per BRD
+
+Everything a BRD changes in the repository ships in one pull request: the preparation (documents, acceptance tests, code checks) and the implementation.
+
+- Before writing the first file for a BRD, create its branch from an up-to-date `main`, with the Feature issue's number in the name. If the BRD already has a branch, continue on it.
+- Never put the preparation on its own branch, and never open or merge a pull request for it alone. The pull request is opened once, in step 4 below.
+- Keep the preparation and the implementation in separate commits.
+
 ## Implementing a BRD
 
-Being asked to implement a BRD is approval for every step here, including commits, the push, the pull request and the reviewer. Do them in order, without asking between them. `<base>` is the commit on `main` that the feature branch starts from.
+Being asked to implement a BRD is approval for every step here, including commits, the push, the pull request and the reviewer. Do them in order, without asking between them. `<base>` is the last commit on the BRD's branch before any application code, with all of its preparation.
 
-1. **Build.** Create a branch from an up-to-date `main`. Do every item of the Tech Design's checklist, as the `dyso-tech-design-writer` skill says under "When coding".
+1. **Build.** Use the BRD's branch, as "One branch and one pull request per BRD" says.
+   - If the Feature issue already records `<base>`, keep it. Otherwise merge an up-to-date `main` into the branch, commit any preparation left, and record that commit's full hash as `<base>` in a comment on the issue, before writing application code.
+   - Never move `<base>` later, and never rebase, amend or squash the branch: the checks and the reviewer compare against it. If the branch needs `main` again, merge it in.
+   - Do every item of the Tech Design's checklist, as the `dyso-tech-design-writer` skill says under "When coding".
 2. **Get to green.** Work until all three pass. Fix the code, never a test or a check:
    - the code checks in `docs/code-checks.md`
    - the acceptance tests in `docs/verification-suite.md`
    - the Tech Design's checklist, with its command in `docs/code-checks.md`, except for deviations you will report
-3. **Prove the tests are untouched.** Commit, then run `scripts/check-acceptance-untouched.sh <base>`. If it fails, restore `acceptance/` from `<base>` and go back to step 2. The files under "Protected files" in `docs/code-checks.md` must not change either.
-4. **Open the pull request** into `main`. Link the Feature issue, and give the result of each command above, every deviation from the design and why.
+3. **Prove the tests are untouched.** Commit, then run `scripts/check-acceptance-untouched.sh <base>`. If it fails only because merging `main` brought in other features' tests, keep them and say so in the pull request. Otherwise, restore `acceptance/` from `<base>` and go back to step 2. The files under "Protected files" in `docs/code-checks.md` must not change either.
+4. **Open the pull request** into `main`. Link the Feature issue, and give `<base>`, the result of each command above, every deviation from the design and why.
 5. **Get the one review.** Start a reviewer in a fresh session, as the `dyso-code-reviewer` skill and `docs/code-review.md` say. Never review your own code, and never ask for a second review.
 6. **Make the one round of changes.** Do or decline each request, with a reason. Then repeat steps 2 and 3, and push.
 7. **Finish.** Wait for the pull request's GitHub checks to pass. Add to the pull request what the review asked for, what was done or declined, and anything it left for the user. Then report to the user. Never merge: the user does.

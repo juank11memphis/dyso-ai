@@ -140,7 +140,7 @@ Summary of each scenario's `Covers` line.
 
 - Pin the sources:
   - Record the BRD artifact's last-updated timestamp from GitHub. If GitHub does not provide one, record the date read and say so.
-  - Record the commit of `docs/testability-requirements.md`. If that file has uncommitted changes, stop and ask the user to commit it first, so the hash matches what the plan used.
+  - Record the commit of `docs/testability-requirements.md`. If that file has uncommitted changes, stop and ask the user to commit it first, on the BRD's branch and without a separate pull request, so the hash matches what the plan used.
 - Each scenario's `Covers` line is the source of truth for coverage. The `Coverage` table is a summary; before publishing, confirm it matches every `Covers` line exactly.
 - Every acceptance criterion in the BRD must be covered by at least one scenario, including failure and unexpected-state criteria.
 - Define the exact fixtures each scenario needs, such as a fake user's name and whether it has a `picture` claim. Fixtures belong in the plan, not in `docs/testability-requirements.md`, which stays generic. Fixtures must only use conditions the testability requirements say a fake can produce.

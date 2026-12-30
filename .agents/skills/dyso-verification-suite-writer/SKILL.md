@@ -127,6 +127,7 @@ Writing rules:
 
 ## Writing the suite
 
+- When this is part of preparing a BRD, write on that BRD's branch, created from an up-to-date `main` if it does not exist yet. Its implementation continues there and ships in the same pull request. Never put the preparation on a separate branch or open a pull request for it.
 - Name each test by its scenario, starting with its ID, such as `TS-01 — Visitor sees the sign-in action`, so results map back to the plan and its acceptance criteria.
 - Record the Verification Plan link in the suite, so its source is traceable.
 - Keep scenarios independent, each starting from the state its plan entry names, using the reset and fresh-browser conventions the testability requirements and plan define.

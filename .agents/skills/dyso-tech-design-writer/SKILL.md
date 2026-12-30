@@ -257,6 +257,7 @@ Use the project's GitHub repository. Confirm that its remote and connected GitHu
 - After publishing, read back the artifact to confirm its identity, content and link. On an uncertain write, read back before retrying; do not create duplicate artifacts.
 - The artifact is the only copy of the Tech Design. Do not write it to disk.
 - Write `docs/architecture.md` in the repository; create `docs/` if needed. If it exists, read it first and keep settled decisions.
+- When this is part of preparing a BRD, write on that BRD's branch, created from an up-to-date `main` if it does not exist yet. Its implementation continues there and ships in the same pull request. Never put the preparation on a separate branch or open a pull request for it.
 
 ## Final response behavior
 
